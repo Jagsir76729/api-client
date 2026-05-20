@@ -14,6 +14,7 @@ class RequestController extends Controller
         $valildatedData = $request->validated();
 
         $result = $this->apiRequestService->send($valildatedData);
+        
 
         return response()->json($result);
 
