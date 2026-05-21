@@ -1,8 +1,9 @@
 <?php
 namespace App\Services;
 
-use Illuminate\Support\Facades\Http;
 use App\Models\ApiRequest;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 
 class ApiRequestService
 {
@@ -53,18 +54,18 @@ class ApiRequestService
 
             $responseData = [
                  ...$data,
-                'response' => $response['data'],
-                'status_code' => $response['status'],
+                'response'      => $response['data'],
+                'status_code'   => $response['status'],
                 'response_time' => $response['time'],
-                'success' =>$response['success'] ,
-                'message' => $response['message'],
+                'success'       => $response['success'],
+                'message'       => $response['message'],
             ];
 
             $this->saveHistory($responseData);
 
             return $response;
 
-        } catch (\Exception $e) {
+        } catch (ConnectionException $e) {
             $time = microtime(true) - $start;
             return [
                 'success' => false,
@@ -81,6 +82,16 @@ class ApiRequestService
     public function saveHistory($data)
     {
         ApiRequest::create($data);
+    }
+
+    public function getHistory($request)
+    {
+        $query = ApiRequest::query();
+        if ($request->boolean('latest')) {
+            $query->latest()->first();
+        }
+        
+        return $query->get();
     }
 
 }

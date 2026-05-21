@@ -15,5 +15,6 @@ Route::group([
     });
 
     Route::post('/request/send', [App\Http\Controllers\Api\RequestController::class, 'sendRequest']);
+    Route::get('/api/requests', [App\Http\Controllers\Api\RequestController::class, 'index']);
 
 });
