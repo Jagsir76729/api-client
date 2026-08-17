@@ -43,4 +43,9 @@ class AuthService
             'message' => 'Logged out successfully',
         ];
     }
+
+    public function me($request)
+    {
+        return $request->user();
+    }
 }
