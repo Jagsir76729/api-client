@@ -1,0 +1,28 @@
+<?php
+namespace App\Http\Controllers\api;
+use Illuminate\Http\Request;
+
+use App\Http\Controllers\Controller;
+
+class AuthController extends Controller
+{
+    public function __construct(protected \App\Services\AuthService $authService)
+    {
+    }
+    public function register(\App\Http\Requests\RegisterRequest $request)
+    {
+
+        return response()->json($this->authService->register($request->validated()), 201);
+    }
+
+    public function login(\App\Http\Requests\LoginRequest $request)
+    {
+        return response()->json($this->authService->login($request->validated()));
+
+    }
+
+    public function logout(Request $request)
+    {
+        return response()->json($this->authService->logout($request));
+    }
+}
