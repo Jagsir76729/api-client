@@ -88,9 +88,9 @@ class ApiRequestService
     {
         $query = ApiRequest::query();
         if ($request->boolean('latest')) {
-            $query->latest()->first();
+            return $query->latest()->first();
         }
-        
+
         return $query->get();
     }
 
